@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+       .resultscontainer{
+        display: flex;
+        flex-direction: column;
+        gap:5px;
+        }
+        .dropdown{
+            font-weight: bold;
+            text-transform: uppercase;
+            padding:2px;    
+        }
+        option{
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        button{
+        
+            padding: 10px;
+            border-radius: 3px;
+        }
+        button:hover{
+            background-color:gold;
+            color: azure;
+            font-size: 15px;
+        }
+        .mid{
+            color:red;
+            font-size: 30px;
+        }
+        .roll{
+            display: flex;
+            flex-direction: column;
+            gap:10px;
+            font-weight: bold;
+        }
+        p{
+            text-align: left;
+            font-size: 20px;
+        }
+        table{
+            width:500px;
+            height:400px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 50px;
+        }
+        .fail{
+            background-color: red;
+        }
+        .pass{
+            background-color: green;
+        }
+        .b{
+            padding:5px;
+            margin: 0;
+            
+        }
+    </style>
+</head>
+<body>
+   <div class="resultscontainer" id="resultscontainer">
+    
+    </div>
+    <script>
+        const marks=[
+            {
+                id:1,
+                roll:"24B11DS148",
+                name:"N.Madhu sudhan reddy",
+                dbms:30,
+                os:95,
+                agile:90,
+                python:95,
+                fds:96,
+            },
+            {
+                id:2,
+                roll:"24B11DS207",
+                name:"T.Praveen Kumar",
+                dbms:80,
+                os:75,
+                agile:60,
+                python:95,
+                fds:86,
+            },
+            {
+                id:3,
+                roll:"24B11DS060",
+                name:"G.Sathish Kumar",
+                dbms:99,
+                os:97,
+                agile:93,
+                python:92,
+                fds:90,
+            },
+            {
+                id:4,
+                roll:"24B11DS023",
+                name:"B.Harinath",
+                dbms:94,
+                os:35,
+                agile:98,
+                python:80,
+                fds:90,
+            },
+            {
+                id:5,
+                roll:"24B11DS210",
+                name:"U.Sunny babu",
+                dbms:94,
+                os:95,
+                agile:98,
+                python:80,
+                fds:90,
+            },
+            {
+                id:6,
+                roll:"24B11DS005",
+                name:"A.Manikanta",
+                dbms:94,
+                os:56,
+                agile:68,
+                python:80,
+                fds:96,
+            },
+            {
+                id:7,
+                roll:"24B11DS545",
+                name:"S.Charan teja",
+                dbms:80,
+                os:96,
+                agile:80,
+                python:70,
+                fds:50,
+            },
+            ];
+            console.log(marks);
+            let currentvalue="";
+            function select(){
+                document.getElementById("resultscontainer").innerHTML=`<form>
+        <select class="dropdown" onchange="perfromtask(this.value)">
+            <option disabled selected>none</option>
+            <option value="sem">university sem exam result</option>
+            <option value="mid1">internal examinations-1 result</option>
+            <option value="mid2">internal examinations-2 result</option>
+        </select>
+    </form>`;
+            }
+            select();
+            function showrollno(){
+                let resultscontainer=document.getElementById("resultscontainer");
+                    document.getElementById("resultscontainer").innerHTML=`<div class="roll"><form><label>Enter your rollno:</label>
+                        <input type="text" id="roll"></input></form>
+                        <button type="button" onclick="results()">submit</button>
+                        </div>`;
+            }
+            function error(){
+                document.getElementById("resultscontainer").innerHTML=`
+                <button type="button" onclick="goback()">Back</button>
+                <div class="mid">No Data found</div>`;
+            }
+            function perfromtask(value){
+                currentvalue=value;
+                if(value==="sem"){
+                    showrollno();    
+                }
+                else{
+                    error();
+                }
+            }
+            function results(){
+                let roll=document.getElementById("roll").value.trim().toUpperCase().replace(/\s+/g, "");
+                let number=marks.find(value=>value.roll===roll);
+                if(!number){
+                    alert("rollno is undefined");
+                    return;
+                }
+                alert(`welcome ${number.roll}`);
+                document.getElementById("resultscontainer").innerHTML=
+                `
+                <button class="b" type="button" onclick="goback()">Back</button>
+                <p>Name:${number.name}</p>
+                <p>Rollno:${number.roll}</p>
+                <table border="10">
+                    <caption>RESULTS</caption>
+                    <tr>
+                        <th>course</td>
+                        <th>marks</td>
+                    </tr>
+                    <tr>
+                        <td>agile</td>
+                        <td>${number.agile}</td>   
+                    </tr>
+                    <tr>
+                        <td>DBMS</td>
+                        <td>${number.dbms}</td>  
+                    </tr>
+                    <tr>
+                        <td>FDS</td>
+                        <td>${number.fds}</td>
+                    </tr>
+                    <tr>
+                        <td>OS</td>
+                        <td>${number.os}</td>
+                    </tr>
+                    <tr>
+                        <td>python</td>
+                        <td>${number.python}</td>
+                    </tr>
+                    <tr>
+                        <td>Status</td>
+                        <td id="status">${checkstatus(number)}</td>
+                    </tr>
+                </table>
+                `;
+                let status=document.getElementById("status");
+            if(checkstatus(number)==="pass"){
+                status.classList.add("pass");
+            }
+            else{
+                status.classList.add("fail");
+            }
+            }
+            function checkstatus(student){
+                if(student.agile>35&&student.dbms>35&&student.fds>35&&student.os>35&&student.python>35){
+                    
+                    return "pass";
+                }
+                else{
+                    
+                    return "fail";
+                }
+            } 
+            function goback(){
+                if(currentvalue==="sem"){
+                    select();
+                }
+                else{
+                    error();
+                    select();
+                }
+            }       
+    </script>
+   </div>
+</body>
+</html>
